@@ -2,6 +2,9 @@
   "mcpServers": {
     "superlogical": {
       "url": "https://www.superlogical.com/rex/community-mcp"
+    },
+    "executor": {
+      "url": "https://mcp.executor.sh/mcp"
     }
   }
 }

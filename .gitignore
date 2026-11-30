@@ -1,12 +1,14 @@
 .DS_Store
 .claude/settings.local.json
 1Password/
+browse/
 cagent/
 codeburn/
 configstore/
 envman/
 gcloud/
 gh/hosts.yml
+ghui/
 herdr/.plugins.lock
 herdr/herdr-client.log
 herdr/herdr-server.log
@@ -41,4 +43,3 @@ pi/agent/trust.json
 scripts/git-ai-outbox-check.sh
 scripts/herdr-litellm.sh
 uv/
-ghui

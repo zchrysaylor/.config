@@ -1,0 +1,22 @@
+{
+  "name": "clanker-notes-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Extracts YouTube transcripts and articles for the clanker-notes skill.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test fetch.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "defuddle": "^0.19.13",
+    "linkedom": "^0.18.15",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

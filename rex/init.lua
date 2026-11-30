@@ -62,3 +62,5 @@ require("tyrannosession-rex").setup({
 
 local annotator_path = config .. "/rex/tyrannotator-rex.lua"
 dofile(annotator_path).setup(annotator_path)
+
+dofile(config .. "/rex/sprite-review/sprite_review.lua")
