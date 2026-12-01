@@ -9,10 +9,22 @@
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
-    "thinking": "show"
+    "thinking": "show",
+    "new_location": "launch"
   },
   "animations": true,
   "leader": {
     "timeout": 2000
+  },
+  "tabs": {
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "terminal": {
+    "copy": "select"
+  },
+  "debug": {
+    "devtools": false
   }
 }
