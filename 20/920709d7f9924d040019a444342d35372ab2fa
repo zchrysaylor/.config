@@ -1,0 +1,14 @@
+opencode/cli.json
+  h_a131c75df58197 12-13,18-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "20920709d7f9924d040019a444342d35372ab2fa",
+  "prompts": {},
+  "humans": {
+    "h_a131c75df58197": {
+      "author": "zsaylor <zchrysaylor@gmail.com>"
+    }
+  }
+}
