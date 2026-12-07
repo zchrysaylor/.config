@@ -1,0 +1,150 @@
+# Spaceman configuration.
+version = 1
+
+[labs]
+scratchpad = true
+single_window_height = true
+
+[settings]
+
+[settings.gaps]
+inner = 2
+top = 2
+bottom = 2
+left = 2
+right = 2
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+title = "Rex Settings"
+action = "float"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+title_contains = "Settings - "
+action = "float"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "org.ladybird.Ladybird"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.systempreferences"
+action = "float"
+
+[[rules]]
+bundle_id = "com.1password.1password"
+action = "float"
+
+[[rules]]
+bundle_id = "org.love2d.love"
+action = "float"
+
+[[rules]]
+bundle_id = "net.whatsapp.WhatsApp"
+action = "float"
+
+[[workspaces]]
+workspace = "A"
+monitor = "main"
+
+[[workspaces]]
+workspace = "B"
+monitor = "main"
+
+[[workspaces]]
+workspace = "C"
+monitor = "main"
+
+[[workspaces]]
+workspace = "D"
+monitor = "main"
+
+[[workspaces]]
+workspace = "E"
+monitor = "main"
+
+[[workspaces]]
+workspace = "G"
+monitor = "main"
+
+[[workspaces]]
+workspace = "I"
+monitor = "main"
+
+[[workspaces]]
+workspace = "M"
+monitor = "main"
+
+[[workspaces]]
+workspace = "N"
+monitor = "main"
+
+[[workspaces]]
+workspace = "O"
+monitor = "main"
+
+[[workspaces]]
+workspace = "P"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Q"
+monitor = "main"
+
+[[workspaces]]
+workspace = "R"
+monitor = "main"
+
+[[workspaces]]
+workspace = "S"
+monitor = "main"
+
+[[workspaces]]
+workspace = "T"
+monitor = "main"
+
+[[workspaces]]
+workspace = "U"
+monitor = "main"
+
+[[workspaces]]
+workspace = "V"
+monitor = "main"
+
+[[workspaces]]
+workspace = "W"
+monitor = "main"
+
+[[workspaces]]
+workspace = "X"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Y"
+monitor = "main"
+
+[[workspaces]]
+workspace = "Z"
+monitor = "main"

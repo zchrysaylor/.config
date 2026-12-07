@@ -31,6 +31,8 @@ local specs = {
   'https://github.com/lukas-reineke/indent-blankline.nvim',
   'https://github.com/windwp/nvim-autopairs',
   'https://github.com/folke/todo-comments.nvim',
+  'https://github.com/3rd/image.nvim',
+  'https://github.com/lancekrogers/mermaider.nvim',
 
   -- LSP, formatting, completion, and language tooling.
   'https://github.com/nvim-java/nvim-java',

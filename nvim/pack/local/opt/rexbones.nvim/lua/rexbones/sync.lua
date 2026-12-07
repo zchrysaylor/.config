@@ -1,7 +1,7 @@
 local M = {}
 local domain = 'com.superlogical.rex'
 local group, pending
-local enabled, applying = false, false
+local enabled, applying, rerun = false, false, false
 local themes = {}
 
 for name, variants in pairs(require 'rexbones.themes') do
@@ -12,6 +12,7 @@ end
 
 local function stop()
   enabled = false
+  rerun = false
   if pending and pending.process then
     pending.process:kill(15)
   end
@@ -21,58 +22,120 @@ local function stop()
   end
 end
 
-local function refresh()
-  if not enabled or pending then
+local function apply_theme(theme)
+  if not theme or (vim.g.colors_name == theme.name and vim.o.background == theme.background) then
     return
   end
+
+  local prev_colors = vim.g.colors_name
+  local prev_bg = vim.o.background
+  applying = true
+  local ok, err = pcall(function()
+    if prev_colors == theme.name then
+      vim.o.background = theme.background
+    else
+      if prev_bg ~= theme.background then
+        vim.g.colors_name = nil
+        vim.o.background = theme.background
+      end
+      vim.cmd.colorscheme(theme.name)
+    end
+  end)
+
+  if not ok then
+    if prev_colors then
+      if vim.o.background ~= prev_bg then
+        vim.g.colors_name = nil
+        vim.o.background = prev_bg
+      end
+      local restored = pcall(vim.cmd.colorscheme, prev_colors)
+      if not restored then
+        vim.g.colors_name = prev_colors
+      end
+    elseif vim.o.background ~= prev_bg then
+      vim.o.background = prev_bg
+    end
+    applying = false
+    vim.notify('rexbones: ' .. tostring(err), vim.log.levels.ERROR)
+    return
+  end
+
+  applying = false
+end
+
+local function start_query()
   local query = {}
   pending = query
 
+  local function finish()
+    if pending == query then
+      pending = nil
+    end
+    if rerun and not pending then
+      rerun = false
+      start_query()
+    end
+  end
+
   local function read(preferences, key, callback)
-    query.process = vim.system({ '/usr/bin/defaults', 'read', preferences, key }, { text = true, timeout = 1000 }, function(result)
+    local ok, process = pcall(vim.system, { '/usr/bin/defaults', 'read', preferences, key }, { text = true, timeout = 1000 }, function(result)
       vim.schedule(function()
         if pending == query then
           callback(result.code == 0 and vim.trim(result.stdout) or nil, result.code)
         end
       end)
     end)
+    if not ok then
+      rerun = false
+      pending = nil
+      vim.notify('rexbones: failed to read Rex preferences: ' .. tostring(process), vim.log.levels.WARN)
+      return
+    end
+    query.process = process
   end
 
   local function load(background)
     read(domain, 'Workspace.' .. background .. 'ThemeID', function(id)
       pending = nil
-      local theme = themes[id]
-      if not theme or (vim.g.colors_name == theme.name and vim.o.background == theme.background) then
-        return
-      end
-      applying = true
-      local ok, err = pcall(function()
-        vim.o.background = theme.background
-        vim.cmd.colorscheme(theme.name)
-      end)
-      applying = false
-      if not ok then
-        vim.notify('rexbones: ' .. tostring(err), vim.log.levels.ERROR)
-      end
+      apply_theme(themes[id])
+      finish()
     end)
   end
 
   read(domain, 'Workspace.appearance', function(appearance)
     if appearance == 'dark' or appearance == 'light' then
       load(appearance)
-    elseif appearance then
+    elseif appearance and appearance ~= '' then
       -- Auto follows macOS. AppleInterfaceStyle is absent in light mode.
       read('-g', 'AppleInterfaceStyle', function(style, code)
         if code == 0 or code == 1 then
           load(style == 'Dark' and 'dark' or 'light')
         else
-          pending = nil
+          finish()
         end
       end)
     else
-      pending = nil
+      finish()
     end
   end)
+end
+
+local function trigger(coalesce)
+  if pending then
+    if coalesce then
+      rerun = true
+    end
+    return
+  end
+  start_query()
+end
+
+function M.sync()
+  if vim.fn.has 'mac' ~= 1 then
+    return false
+  end
+  trigger(true)
+  return true
 end
 
 function M.setup(auto_sync)
@@ -82,9 +145,21 @@ function M.setup(auto_sync)
   end
   enabled = true
   group = vim.api.nvim_create_augroup('rexbones-sync', { clear = true })
-  vim.api.nvim_create_autocmd({ 'VimEnter', 'UIEnter', 'FocusGained' }, {
+  vim.api.nvim_create_autocmd({ 'VimEnter', 'UIEnter' }, {
     group = group,
-    callback = refresh,
+    callback = function()
+      if enabled then
+        trigger(false)
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd('FocusGained', {
+    group = group,
+    callback = function()
+      if enabled then
+        trigger(true)
+      end
+    end,
   })
   vim.api.nvim_create_autocmd('ColorSchemePre', {
     group = group,
@@ -95,7 +170,11 @@ function M.setup(auto_sync)
     end,
   })
   vim.api.nvim_create_autocmd('VimLeavePre', { group = group, callback = stop })
-  vim.schedule(refresh)
+  vim.schedule(function()
+    if enabled then
+      trigger(false)
+    end
+  end)
 end
 
 return M

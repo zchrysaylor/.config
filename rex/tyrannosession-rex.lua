@@ -200,6 +200,7 @@ local max_pick_items = 2000
 ---Ask for a project in the command palette.
 ---`rex.ui.pick` only works directly inside an action's `run`: never reach this through `pcall` or `rex.invoke`.
 ---@return string? cwd `nil` when the picker was cancelled.
+---@return boolean? create Whether the user entered a custom path to create if missing.
 local function chomp()
    local items = {}
    for _, cwd in ipairs(candidates()) do
@@ -211,16 +212,25 @@ local function chomp()
    if #items > max_pick_items then
       error(("Found %d project directories, but the picker shows at most %d"):format(#items, max_pick_items), 0)
    end
-   local cwd, why, detail = rex.ui.pick({
+   local picked, why, detail = rex.ui.pick({
       title = "Tyrannosession",
-      placeholder = "Filter projects",
+      placeholder = "Filter projects or enter a path",
+      confirm = "Create directory",
+      allow_other = true,
       items = items,
    })
    -- Escape is a normal answer; anything else must fail the action so callers can tell.
-   if cwd == nil and why ~= "cancelled" then
+   if picked == nil and why ~= "cancelled" then
       error("Project picker got no answer: " .. tostring(why) .. (detail and (" (" .. detail .. ")") or ""), 0)
    end
-   return cwd
+   if type(picked) == "table" then
+      local path = picked.text:match("^%s*(.-)%s*$")
+      if path == "" then
+         return nil
+      end
+      return path, true
+   end
+   return picked, false
 end
 
 ---Open or reuse a project by its normalized absolute root, never its display label.
@@ -228,11 +238,18 @@ end
 ---@param args { cwd?: string, label?: string, programs?: string[][] }
 ---@return Tyrannosession.Session? session `nil` when the picker was cancelled.
 function Tyrannosession.territorialize(args)
-   local picked = args.cwd or chomp()
+   local picked, create = args.cwd, false
+   if not picked then
+      picked, create = chomp()
+   end
    if not picked then
       return
    end
    local cwd = absolute(picked)
+   if create and not is_directory(cwd) then
+      local made = assert(rex.exec({ "/bin/mkdir", "-p", cwd }))
+      assert(made.ok, "Cannot create directory: " .. made.stderr)
+   end
    assert(is_directory(cwd), "Directory does not exist: " .. cwd)
 
    local known = load_records()

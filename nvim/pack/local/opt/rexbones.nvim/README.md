@@ -1,48 +1,90 @@
-# rexbones
+# rexbones.nvim
 
-Rex palettes with Zenbones highlighting, based on the local `petrolbones.nvim` theme.
+All 41 palettes from Rex packaged as 39 Neovim colorschemes built on [zenbones.nvim](https://github.com/zenbones-theme/zenbones.nvim), with optional macOS auto-sync to follow Rex's active theme.
 
-Includes all 41 palettes from the installed Rex Beta bundle as 39 colorschemes. Merino and Silver Point each have light and dark variants.
+![rexbones palette preview](assets/palettes.png)
 
-Requires [zenbones.nvim](https://github.com/zenbones-theme/zenbones.nvim) and [lush.nvim](https://github.com/rktjmp/lush.nvim).
+## Requirements
 
-## Loading
+- Neovim 0.10+ with `termguicolors`
+- [zenbones.nvim](https://github.com/zenbones-theme/zenbones.nvim) and [lush.nvim](https://github.com/rktjmp/lush.nvim)
+- macOS (only needed for `auto_sync` / `:RexbonesSync`)
 
-This local package lives at `~/.config/nvim/pack/local/opt/rexbones.nvim/`. With the dependencies loaded:
+## Install
 
-```vim
-packadd rexbones.nvim
-colorscheme abyssalbones
-```
-
-Use `:colorscheme <name>` to switch themes. Single-appearance themes set `background` to match their Rex source. For Merino and Silver Point, choose the variant with `background`:
-
-```vim
-set background=light
-colorscheme merinobones
-```
-
-The standalone `petrolbones.nvim` package has been replaced by this bundle. This Neovim configuration loads `petrolbones` as a fallback and enables Rex tracking.
-
-## Follow Rex (optional)
-
-Tracking is off by default. The colorschemes work without Rex or a `setup()` call. To follow the local Rex app on macOS, select a fallback first, then enable tracking:
+### lazy.nvim
 
 ```lua
-vim.cmd.packadd 'rexbones.nvim'
+{
+  'zchrysaylor/rexbones.nvim',
+  dependencies = {
+    'zenbones-theme/zenbones.nvim',
+    'rktjmp/lush.nvim',
+  },
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.o.termguicolors = true
+    vim.cmd.colorscheme 'petrolbones'
+    -- Optional: follow Rex's active theme on macOS
+    -- require('rexbones').setup { auto_sync = true }
+  end,
+}
+```
+
+### vim.pack
+
+```lua
+vim.pack.add {
+  'https://github.com/rktjmp/lush.nvim',
+  'https://github.com/zenbones-theme/zenbones.nvim',
+  'https://github.com/zchrysaylor/rexbones.nvim',
+}
+
+vim.o.termguicolors = true
+vim.cmd.colorscheme 'petrolbones'
+-- Optional: follow Rex's active theme on macOS
+-- require('rexbones').setup { auto_sync = true }
+```
+
+## Usage
+
+Switch themes with `:colorscheme <name>`. Single-appearance themes set `background` automatically; `merinobones` and `silverpointbones` adapt to `set background=dark` or `set background=light`.
+
+### Following Rex (macOS)
+
+Auto-sync is off by default—the colorschemes work standalone without calling `setup()`. To track Rex's active theme automatically, load a fallback colorscheme first and enable `auto_sync`:
+
+```lua
 vim.cmd.colorscheme 'petrolbones'
 require('rexbones').setup { auto_sync = true }
 ```
 
-The plugin reads Rex's appearance and theme ID asynchronously at setup, startup, UI attachment, and `FocusGained`. There is no polling or terminal palette matching. Overlapping refreshes share the in-flight query, and unchanged themes do not reload highlights. Merino and Silver Point select the matching light/dark variant automatically. Auto appearance follows macOS.
+This checks Rex's local preferences asynchronously on startup and `FocusGained` (no background polling) and follows macOS light/dark appearance when Rex is set to Auto. Manually switching to another colorscheme stops tracking; run `:RexbonesSync` (or `require('rexbones').sync()`) to sync once, or call `setup { auto_sync = true }` to resume. Note that tracking reads Rex's internal `com.superlogical.rex` preference keys, which are undocumented and may change in future Rex versions.
 
-Missing preferences, unknown theme IDs, and unsupported platforms leave the current colorscheme unchanged. Reads have a one-second timeout each. This uses Rex's internal `com.superlogical.rex` preference keys (`Workspace.appearance`, `Workspace.darkThemeID`, and `Workspace.lightThemeID`), which may change in future Rex versions. It reads this Mac's settings, not a remote client's.
+## Configuration
 
-Manually loading any colorscheme stops tracking and cancels pending reads. Enable it again with `setup { auto_sync = true }`, or disable it explicitly with `setup { auto_sync = false }`.
+Standard [zenbones.nvim](https://github.com/zenbones-theme/zenbones.nvim) options can be set globally via `vim.g.rexbones` or per colorscheme via `vim.g.<name>` before loading the theme:
+
+```lua
+-- Applies to all rexbones colorschemes
+vim.g.rexbones = {
+  italic_comments = false,
+  -- transparent_background = true,
+}
+
+-- Overrides for a single colorscheme
+vim.g.abyssalbones = {
+  darkness = 'warm',
+}
+```
 
 ## Colorschemes
 
-| Colorscheme | Rex source | Appearance |
+<details>
+<summary>All 39 colorschemes (41 Rex palettes)</summary>
+
+| Colorscheme | Rex theme | Appearance |
 | --- | --- | --- |
 | `abyssalbones` | Abyssal Trench | dark |
 | `alpinebones` | Alpine Milk | light |
@@ -74,72 +116,18 @@ Manually loading any colorscheme stops tracking and cancels pending reads. Enabl
 | `phosphorbones` | Phosphor Archive | dark |
 | `polarbones` | Polar Aurora | dark |
 | `porcelainbones` | Porcelain Morning | light |
-| `umberbones` | Roasted Umber | dark |
 | `saffronbones` | Saffron Nightfall | dark |
 | `silverpointbones` | Silver Point Dark / Silver Point Light | dark / light |
 | `sonoranbones` | Sonoran Dusk | dark |
 | `staticbones` | Static Noir | dark |
 | `sunlitbones` | Sunlit Parchment | light |
 | `terracottabones` | Terracotta Noon | light |
+| `umberbones` | Roasted Umber | dark |
 | `velvetbones` | Velvet Dusk | dark |
 | `whitbybones` | Whitby Bay | dark |
 
-## Highlighting
+</details>
 
-Each palette supplies the original Rex sRGB background, foreground, and ANSI colors 1 through 6. The Zenbones slots are `bg`, `fg`, `rose` (red), `leaf` (green), `wood` (yellow), `water` (blue), `blossom` (magenta), and `sky` (cyan). As in the original petrolbones, Lush converts these hex inputs to HSLuv and may round the resulting colors slightly.
+## License
 
-Zenbones generates supporting shades and all syntax, Tree-sitter, LSP, and supported plugin highlights. The shared loader retains the existing petrolbones overrides:
-
-- Floating borders use the generated `bg1` shade.
-- Help links, help options, and Markdown URLs use `leaf`.
-
-The loader also applies Zenbones' generated 16-color palette to Neovim's embedded terminal, matching the original petrolbones behavior. It does not change Rex's terminal palette. Rex's extended palette, cursor color, and selection color are not inputs.
-
-## Configuration
-
-Standard Zenbones options use the selected colorscheme's name:
-
-```lua
-vim.g.abyssalbones = {
-  italic_comments = false,
-  -- darkness = 'warm',
-}
-vim.cmd.colorscheme 'abyssalbones'
-```
-
-Configuration is per colorscheme. Set options before applying it. Dark-only and light-only settings follow Zenbones' usual behavior.
-
-## Files
-
-- `colors/`: named colorscheme entry points.
-- `lua/rexbones/init.lua`: shared Zenbones generator and border/link overrides.
-- `lua/rexbones/palettes/`: eight-color palettes; the Petrol Lagoon palette was copied verbatim from the original standalone package.
-- `lua/rexbones/themes.lua`: mapping from colorscheme names to Rex source IDs.
-- `lua/rexbones/sync.lua`: opt-in, event-driven tracking of local Rex preferences.
-
-The colors were extracted from:
-
-```text
-/Applications/Rex Beta.app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json
-```
-
-## Tests
-
-Run in a separate headless Neovim process, with Zenbones and Lush installed in the packpath:
-
-```sh
-nvim --headless -u NONE -i NONE --noplugin -l ~/.config/nvim/pack/local/opt/rexbones.nvim/tests/smoke.lua
-```
-
-Test tracking with mocked preference reads (does not change Rex settings):
-
-```sh
-nvim --headless -u NONE -i NONE --noplugin -l ~/.config/nvim/pack/local/opt/rexbones.nvim/tests/sync.lua
-```
-
-To also compare every palette against the Rex source:
-
-```sh
-REXBONES_REX_THEMES='/Applications/Rex Beta.app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json' \
-nvim --headless -u NONE -i NONE --noplugin -l ~/.config/nvim/pack/local/opt/rexbones.nvim/tests/smoke.lua
-```
+The plugin code is licensed under MIT — see [LICENSE](LICENSE). The color palettes are extracted from Rex, and `zenbones.nvim` and `lush.nvim` are separate dependencies with their own licenses.

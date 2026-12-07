@@ -1,8 +1,8 @@
 local hsluv = require('lush').hsluv
 local util = require 'zenbones.util'
 
--- Petrol Lagoon's original sRGB background, foreground, and six ANSI accents.
 return {
+  -- Petrol Lagoon: original sRGB background, foreground, and six ANSI accents.
   dark = util.palette_extend({
     bg = hsluv '#0c1618',
     fg = hsluv '#c2d8d8',

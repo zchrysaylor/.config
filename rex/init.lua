@@ -42,6 +42,10 @@ local config = os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")
 require("daegan-rex").setup()
 rex.bind("ctrl+b>a", "daegan")
 
+-- Launch through the app bundle so Spaceman can match its bundle ID.
+require("love2d-rex").setup("/Applications/Love.app/Contents/MacOS/love")
+rex.bind("ctrl+l>l", "love2d_toggle")
+
 require("tyrannosession-rex").setup({
   roots = {
     home .. "/Code",

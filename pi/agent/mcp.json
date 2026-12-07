@@ -5,6 +5,26 @@
     },
     "executor": {
       "url": "https://mcp.executor.sh/mcp"
+    },
+    "aseprite": {
+      "command": "/Users/zchrysaylor/.local/bin/aseprite-live",
+      "args": [
+        "proxy",
+        "--",
+        "/usr/bin/env",
+        "PYTHONPATH=/Users/zchrysaylor/.local/share/aseprite-agent/aseprite-mcp",
+        "/Users/zchrysaylor/.local/share/aseprite-agent/aseprite-mcp/.venv/bin/python",
+        "-m",
+        "aseprite_mcp"
+      ],
+      "env": {
+        "ASEPRITE_PATH": "/Applications/Aseprite.app/Contents/MacOS/aseprite"
+      },
+      "description": "Create, edit, animate, and inspect pixel art in Aseprite; Aseprite Live shows edits in a local browser timeline.",
+      "toolExposure": {
+        "run_lua_script": "hidden",
+        "*_preview_server": "hidden"
+      }
     }
   }
 }
