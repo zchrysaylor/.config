@@ -7,13 +7,13 @@
       "url": "https://mcp.executor.sh/mcp"
     },
     "aseprite": {
-      "command": "/Users/zchrysaylor/.local/bin/aseprite-live",
+      "command": "@HOME@/.local/bin/aseprite-live",
       "args": [
         "proxy",
         "--",
         "/usr/bin/env",
-        "PYTHONPATH=/Users/zchrysaylor/.local/share/aseprite-agent/aseprite-mcp",
-        "/Users/zchrysaylor/.local/share/aseprite-agent/aseprite-mcp/.venv/bin/python",
+        "PYTHONPATH=@HOME@/.local/share/aseprite-agent/aseprite-mcp",
+        "@HOME@/.local/share/aseprite-agent/aseprite-mcp/.venv/bin/python",
         "-m",
         "aseprite_mcp"
       ],
@@ -25,6 +25,12 @@
         "run_lua_script": "hidden",
         "*_preview_server": "hidden"
       }
+    },
+    "browse": {
+      "command": "@HOME@/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
