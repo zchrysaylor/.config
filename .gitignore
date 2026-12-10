@@ -39,8 +39,12 @@ pi/agent/models.json
 pi/agent/run-history.jsonl
 pi/agent/sessions
 pi/agent/settings.json
+pi/agent/subagent.json
 pi/agent/trust.json
 scripts/git-ai-outbox-check.sh
 scripts/herdr-litellm.sh
 uv/
 pi/agent/mcp.json
+.wrangler
+Ladybird
+vercel-plugin

@@ -1,0 +1,43 @@
+{
+  "name": "pi-subagent-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Delegate tasks to specialized subagents with isolated context using Effect v4.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "subagent",
+    "effect"
+  ],
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "setup:host": "bun scripts/link-host.mjs",
+    "check": "bunx tsc --noEmit && bun test",
+    "test": "bun test"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.2.1",
+    "effect": "4.2.1"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^5.9.2"
+  }
+}
