@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · pi.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<!-- Commit Mono and Departure Mono are SIL OFL 1.1, served by Fontsource, not by the site. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/departure-mono/index.css">
+<style>
+  /* The canvas around the pieces: dark, because the source is. */
+  :root { --canvas: #10141a; --canvas-ink: #8a8f96; --canvas-ink-strong: #ebe7e4; --canvas-panel: rgba(28,32,40,.92); --canvas-line: rgba(255,255,255,.1); }
+  /* The taste's values, named by role. */
+  :root {
+    --taste-ground: #161d27;
+    --taste-panel: #212730e6;
+    --taste-ink: #ebe7e4;
+    --taste-copy: #ebe7e4bf;
+    --taste-muted: #9fa4abad;
+    --taste-line: #49505980;
+    --taste-accent: #6a9fcc;
+    --taste-thread: #4b607c;
+    --taste-serif: "Newsreader", "Plantin MT Pro", Georgia, serif;
+    --taste-mono: "Commit Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --taste-label: "Departure Mono", "Commit Mono", ui-monospace, monospace;
+    --taste-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · pi.dev
+Source:   https://pi.dev/ · captured 2026-12-09 (1440×900 desktop, dark theme; a light theme exists behind a toggle)
+Feels:    a typeset book about a terminal: italic serif headings, pixel-mono labels, dusk-blue graph paper, one quiet blue
+Rules:    - Headings italic serif 400 at 49.5/0.96, tracking -0.04em; body upright 450 at 22/1.55; bold only as 600 lead-ins
+          - Ink #ebe7e4, copy at 75%, muted #9fa4ab at 68% on #161d27; idle sections fade to 36–42% in 220ms, never hidden
+          - Labels, nav and buttons in pixel mono, uppercase, 12–14px, tracking 0.08–0.14em; code in Commit Mono at 0.78em
+          - Radius 0 everywhere but the install box (4); hairlines #495059 at 50%; one blue #6a9fcc for links, brackets, dots
+          - Buttons are [ brackets ]: 1px border, no fill; hover turns the border 42% blue and pushes brackets 4px out, 220ms
+          - Ground is 20px graph paper at 3% blue-white with a + at each crossing; copy column ≈ 45% wide, live demo beside it
+Swaps:    Plantin MT Pro → Newsreader (Plantin is licensed; Newsreader sets a touch smaller, sizes kept as measured)
+          Commit Mono and Departure Mono are open (OFL), loaded from Fontsource
+Avoid:    rounded corners, filled buttons, bold or upright headings, sans-serif anywhere, colour beyond the blue and pixel tints
+Scale:    every piece 1:1 with the 1440 desktop, except the terminal text in Signature (13/20, the recording scales with width)
+Note:     source.png is the reference: not committed, remove it before sharing
+-->
+
+<!-- ═══════════════ Source ═══════════════ -->
+<template id="source" data-name="Source · pi.dev, first screen" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: #9fa4ab; font: 12px/18px var(--taste-mono); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px 12px; }
+  </style>
+  <img src="source.png" alt="The source's first desktop screen: italic serif headline over graph paper, pixel logo, mono nav, install box with tabs">
+  <p>1440×900 desktop capture of https://pi.dev/ · 2026-12-09 · reference only</p>
+</template>
+
+<!-- ═══════════════ Palette ═══════════════ -->
+<template id="palette" data-name="Palette · dusk blue ground, moonstone ink, one blue" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-mono); }
+    .wrap { padding: 28px; }
+    h3 { margin: 0 0 10px; font: 400 12.24px/1 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #d5d8dbcc; }
+    h3 + .strip { margin-bottom: 18px; }
+    .strip { display: flex; height: 96px; outline: 1px solid var(--taste-line); }
+    .strip.light { height: 56px; }
+    .strip div { min-width: 5px; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px; margin: 0 0 26px; }
+    .keys i { display: block; width: 100%; height: 22px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: #9fa4abad; font-size: 12px; line-height: 16px; }
+  </style>
+  <div class="wrap">
+    <h3>Dark · default</h3>
+    <div class="strip">
+      <div style="flex:58;background:#161d27"></div><div style="flex:12;background:#142433"></div><div style="flex:9;background:#212730"></div><div style="flex:4;background:#252f3d"></div><div style="flex:1.5;background:#0d1116"></div><div style="flex:5;background:#ebe7e4"></div><div style="flex:5;background:#9fa4ab"></div><div style="flex:2;background:#495059"></div><div style="flex:1.5;background:#6a9fcc"></div><div style="flex:1;background:#4b607c"></div><div style="flex:.6;background:#f09082"></div><div style="flex:.6;background:#4d9abf"></div><div style="flex:.6;background:#f1be58"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#161d27"></i>#161d27<div class="role">ground · page, under the graph paper</div></div>
+      <div><i style="background:#142433"></i>#142433<div class="role">terminal · the demo's screen</div></div>
+      <div><i style="background:#212730"></i>#212730 · 90%<div class="role">panel · install box, cards, figure</div></div>
+      <div><i style="background:#252f3d"></i>#252f3d · 82%<div class="role">band · announcement, captions</div></div>
+      <div><i style="background:#0d1116"></i>#0d1116<div class="role">deep · nav gradient floor</div></div>
+      <div><i style="background:#ebe7e4"></i>#ebe7e4<div class="role">ink · titles; copy at 75%</div></div>
+      <div><i style="background:#9fa4ab"></i>#9fa4ab · 68%<div class="role">muted · tabs, prompts; 36% when idle</div></div>
+      <div><i style="background:#495059"></i>#495059 · 50%<div class="role">line · every hairline</div></div>
+      <div><i style="background:#6a9fcc"></i>#6a9fcc<div class="role">accent · links, brackets, live dot</div></div>
+      <div><i style="background:#4b607c"></i>#4b607c<div class="role">thread · icons, 38% of the active stripe</div></div>
+      <div><i style="background:linear-gradient(90deg,#f09082 0 33%,#4d9abf 33% 66%,#f1be58 66%)"></i>#f09082 #4d9abf #f1be58<div class="role">pixel tints · the mark only</div></div>
+    </div>
+    <h3>Light · behind the toggle</h3>
+    <div class="strip light">
+      <div style="flex:60;background:#ebe7e4"></div><div style="flex:15;background:#f3f2f0"></div><div style="flex:8;background:#eef1f3"></div><div style="flex:5;background:#dacbc2"></div><div style="flex:6;background:#252f3d"></div><div style="flex:4;background:#5c5752"></div><div style="flex:2;background:#4b607c"></div>
+    </div>
+    <div class="keys" style="margin-bottom:0">
+      <div><i style="background:#ebe7e4"></i>#ebe7e4<div class="role">ground · the dark theme's ink</div></div>
+      <div><i style="background:#f3f2f0"></i>#f3f2f0 / #eef1f3<div class="role">panels · warm and cool white</div></div>
+      <div><i style="background:#252f3d"></i>#252f3d · 96%<div class="role">ink · evening blue</div></div>
+      <div><i style="background:#4b607c"></i>#4b607c<div class="role">accent · the thread blue takes over</div></div>
+    </div>
+  </div>
+</template>
+
+<!-- ═══════════════ Fonts ═══════════════ -->
+<template id="fonts" data-name="Fonts · italic serif, plain mono, pixel mono" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .fam { display: grid; grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 26px 28px; border-top: 1px solid var(--taste-line); }
+    .fam:first-child { border-top: 0; }
+    .aa { font-size: 104px; line-height: .86; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-copy); word-break: break-all; align-self: end; }
+    .w { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--taste-line); font-size: 22px; line-height: 1.3; }
+    .w span { font: 400 12px/16px var(--taste-mono); color: var(--taste-muted); text-align: right; }
+    .name { grid-column: 1 / -1; margin-top: 8px; font: 400 12.24px/1.4 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #d5d8dbcc; }
+    .serif { font-family: var(--taste-serif); }
+    .mono { font-family: var(--taste-mono); }
+    .pix { font-family: var(--taste-label); }
+    .pix .w { text-transform: uppercase; letter-spacing: .08em; font-size: 16px; }
+    .w span { text-transform: none; letter-spacing: 0; }
+  </style>
+  <div class="fam serif">
+    <div class="aa" style="font-style:italic;letter-spacing:-.04em">Aa</div>
+    <div class="set" style="font-weight:450">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz <i>abcdefghijklmnopqrstuvwxyz</i> 0123456789</div>
+    <div class="w" style="font-style:italic;font-weight:400;letter-spacing:-.04em">Keep the branch you liked <span>italic 400 · every heading</span></div>
+    <div class="w" style="font-weight:450">Read once at startup, then left alone. <span>450 · body copy</span></div>
+    <div class="w" style="font-weight:600">Hooks: <span style="font-weight:400">600 · lead-ins only</span></div>
+    <div class="name">Plantin MT Pro → Newsreader (licensed face; open swap)</div>
+  </div>
+  <div class="fam mono">
+    <div class="aa" style="font-size:88px">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {}[]/$|~</div>
+    <div class="w" style="font-size:17px">~/.tern/rules.md <span>400 · code, terminal, captions</span></div>
+    <div class="w" style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Brew · npm · bun <span>700 caps · install tabs</span></div>
+    <div class="name">Commit Mono</div>
+  </div>
+  <div class="fam pix">
+    <div class="aa" style="font-size:88px">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="w">Guide · Releases · Models <span>400 caps · nav, buttons, labels</span></div>
+    <div class="name">Departure Mono</div>
+  </div>
+</template>
+
+<!-- ═══════════════ Type scale ═══════════════ -->
+<template id="type-scale" data-name="Type scale · italic titles to pixel captions" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-serif); }
+    .row { display: grid; grid-template-columns: 1fr 210px; align-items: baseline; gap: 20px; padding: 12px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 34px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font: 400 11.5px/16px var(--taste-mono); color: var(--taste-muted); }
+    .s { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  </style>
+  <div class="row"><span class="s" style="font: italic 400 49.5px/0.96 var(--taste-serif); letter-spacing: -.04em">Change the plan</span><span class="label">section title · italic 400 · 49.5/0.96 · −0.04em</span></div>
+  <div class="row"><span class="s" style="font: italic 400 47.7px/1.02 var(--taste-serif); letter-spacing: -.015em">Ask, then <span style="color:var(--taste-accent)">keep</span></span><span class="label">hero · italic 400 · 47.7/1.02 · −0.015em · one word blue</span></div>
+  <div class="row"><span class="s" style="font: italic 400 27px/1 var(--taste-serif); letter-spacing: -.015em">No setup wizard</span><span class="label">feature title · italic 400 · 27/1 · −0.015em</span></div>
+  <div class="row"><span style="font: 400 23px/1.4 var(--taste-serif); letter-spacing: -.015em">A small harness you finish yourself.</span><span class="label">hero subtitle · 400 · 23/1.4 · −0.015em</span></div>
+  <div class="row"><span style="font: 450 22px/1.55 var(--taste-serif); color: var(--taste-copy)">Every turn is a point you can return to.</span><span class="label">body · 450 · 22/1.55 · 0 · ink 75%</span></div>
+  <div class="row"><span style="font: italic 440 19.4px/1.48 var(--taste-serif)">Notes from the workshop, this week.</span><span class="label">announcement · italic 440 · 19.4/1.48</span></div>
+  <div class="row"><span style="font: 450 18px/1.55 var(--taste-serif); color: var(--taste-copy)">Edit one file, or ask for it to be written.</span><span class="label">detail · 450 · 18/1.55 · centred in cards</span></div>
+  <div class="row"><span style="font: 400 16.2px/1.6 var(--taste-mono)"><span style="color:var(--taste-muted)">$ </span>tern --resume</span><span class="label">command · Commit Mono 400 · 16.2/1.6</span></div>
+  <div class="row"><span style="font: 700 14px/1 var(--taste-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink)">Brew</span><span class="label">install tab · 700 · 14/1 · 0.08em · caps</span></div>
+  <div class="row"><span style="font: 400 13.7px/1 var(--taste-label); letter-spacing: .08em; text-transform: uppercase; color: #d5d8dbb8">Releases</span><span class="label">nav · Departure 400 · 13.7/1 · 0.08em</span></div>
+  <div class="row"><span style="font: 400 13px/1 var(--taste-label); letter-spacing: .12em; text-transform: uppercase; color: #d5d8dbcc"><span style="color:var(--taste-accent)">[</span> Open the guide <span style="color:var(--taste-accent)">]</span></span><span class="label">button · Departure 400 · 13 · 0.12em</span></div>
+  <div class="row"><span style="font: 400 12.24px/1 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #d5d8dbcc">Tern – fork a session</span><span class="label">caption · Departure 400 · 12.2/1 · 0.14em</span></div>
+  <div class="row"><span style="font: 400 13px/1.35 var(--taste-mono); color: #d5d8dbcc">Here the session splits at turn two.</span><span class="label">demo note · Commit Mono 400 · 13/1.35</span></div>
+</template>
+
+<!-- ═══════════════ Signature ═══════════════ -->
+<template id="signature" data-name="Signature · live terminal beside copy that wakes as it plays" data-w="960" data-h="660">
+  <style>
+    :host {
+      display: block; position: relative; height: 100%; overflow: hidden; color: var(--taste-ink); font-family: var(--taste-serif);
+      background-color: var(--taste-ground);
+      background-image:
+        linear-gradient(hsl(218 60% 80% / .0094) 0 1px, transparent 1px 4px),
+        linear-gradient(to right, hsl(218 60% 80% / .0094) 0 1px, transparent 1px 4px),
+        linear-gradient(hsl(218 60% 80% / .026) 0 1px, transparent 1px 20px),
+        linear-gradient(to right, hsl(218 60% 80% / .026) 0 1px, transparent 1px 20px),
+        radial-gradient(circle at center, transparent 2px, var(--taste-ground) 2px 100%),
+        linear-gradient(hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px),
+        linear-gradient(to right, hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px);
+      background-size: 4px 4px, 4px 4px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      background-position: 0 0, 0 0, 0 0, 0 0, -10px -10px, 0 0, 0 0;
+    }
+    .stage { position: relative; display: grid; grid-template-columns: 440px 1fr; gap: 44px; padding: 44px 40px 0; height: 100%; box-sizing: border-box; }
+    .vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #0d11161f, transparent 40%, #161d27 100%); }
+
+    /* the figure: caption bar, terminal, note */
+    figure { position: relative; margin: 0; align-self: start; border: 1px solid var(--taste-line); background: var(--taste-panel); }
+    figcaption { display: flex; align-items: center; gap: 7px; padding: 11px 13px; border-bottom: 1px solid var(--taste-line); border-left: 2px solid var(--taste-accent);
+      background: #252f3dd1; font: 400 12.24px/1 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #d5d8dbcc; }
+    .dot { width: .46em; height: .46em; border-radius: 999px; background: var(--taste-accent); animation: blink 1.25s steps(1, end) infinite; }
+    @keyframes blink { 0%, 58% { opacity: 1 } 59%, 100% { opacity: .28 } }
+    .term { height: 392px; overflow: hidden; padding: 16px 12px 12px; background: #142433; color: #f8f8f2; font: 400 13px/20px var(--taste-mono); white-space: pre; display: flex; flex-direction: column; }
+    .term .l { min-height: 20px; }
+    .dim { color: #7b858b } .mut { color: #9aa2a7 } .warn { color: #cb971e } .ok { color: #63b589 } .acc { color: #a595d6 } .lnk { color: #64abce; text-decoration: underline; text-underline-offset: 2px }
+    .head { display: grid; grid-template-columns: 26px 1fr; gap: 0 10px; align-items: center; margin-bottom: 20px; }
+    .mark { width: 24px; height: 32px; display: grid; grid-template-columns: repeat(3, 8px); grid-auto-rows: 8px; }
+    .mark i:nth-child(-n+3) { background: #f09082 } .mark i:nth-child(5), .mark i:nth-child(8) { background: #4d9abf } .mark i:nth-child(12) { background: #f1be58 }
+    .user { margin: 14px -2px 12px; padding: 8px 8px; background: #203742; white-space: pre-wrap; }
+    .cursor { display: inline-block; width: .62em; height: 1.05em; vertical-align: -2px; background: #f8f8f2; animation: blink 1.25s steps(1, end) infinite; }
+    .out .l { opacity: 0; transform: translateY(4px); transition: opacity 220ms var(--taste-ease), transform 220ms var(--taste-ease); }
+    .out .l.on { opacity: 1; transform: none; }
+    .pick { margin: 0 -2px; padding: 0 2px; }
+    .pick.sel { background: #203742; }
+    .foot { margin-top: auto; border-top: 1px solid #59a4c9; padding-top: 8px; display: grid; grid-template-columns: 1fr auto; color: #7b858b; }
+    .note { margin: 0; padding: 12px 14px 13px; border-top: 1px solid var(--taste-line); font: 400 13px/1.35 var(--taste-mono); color: #d5d8dbcc; white-space: normal; min-height: 35px; }
+    .note span { display: block; transition: opacity 220ms var(--taste-ease), transform 220ms var(--taste-ease); }
+    .note.swap span { opacity: 0; transform: translateY(-6px); }
+
+    /* the copy column, scrolling past a fixed demo */
+    .copy { position: relative; height: 100%; overflow: hidden; }
+    .rail { transition: transform 770ms cubic-bezier(0.645, 0.045, 0.355, 1); padding-top: 4px; }
+    section { padding-bottom: 72px; }
+    h2 { margin: 0 0 16px; font: italic 400 49.5px/0.96 var(--taste-serif); letter-spacing: -.04em; color: var(--taste-ink); transition: color 220ms ease; }
+    p { margin: 0 0 14px; font: 450 21.96px/1.55 var(--taste-serif); color: var(--taste-copy); transition: color 220ms ease; }
+    code { display: inline-block; padding: 0 .4em; border: 1px solid #6a9fcc13; background: #6a9fcc0e; color: var(--taste-ink); font: 400 .78em/1.5 var(--taste-mono); transition: color 220ms ease; }
+    a { color: #d5d8dbcc; text-decoration: underline 1.5px #6a9fcc38; text-underline-offset: .14em; transition: color 140ms ease, text-decoration-color 140ms ease; }
+    a:hover, a:focus-visible { color: var(--taste-ink); text-decoration-color: var(--taste-accent); outline: none; }
+    a:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 9.4px 13.3px; box-sizing: border-box; border: 1px solid var(--taste-line); background: #ffffff04; color: #d5d8dbcc;
+      font: 400 12.96px/normal var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: border-color 140ms ease, color 140ms ease, background 140ms ease, opacity 220ms ease; }
+    .btn::before, .btn::after { color: var(--taste-accent); display: inline-block; transition: transform 220ms var(--taste-ease); }
+    .btn::before { content: "["; margin-right: .7ch } .btn::after { content: "]"; margin-left: .7ch }
+    .btn:hover, .btn:focus-visible { border-color: #6a9fcc6b; background: #ffffff09; color: var(--taste-ink); }
+    .btn:hover::before, .btn:focus-visible::before { transform: translateX(-4px) } .btn:hover::after, .btn:focus-visible::after { transform: translateX(4px) }
+    .btn:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 3px; }
+    section:not(.on) h2 { color: #ffffff6b }
+    section:not(.on) p { color: #9fa4ab5c }
+    section:not(.on) a { color: #d5d8db94 }
+    section:not(.on) code { color: #d5d8db8a }
+    section:not(.on) .btn { opacity: .6; color: #ffffff8f; border-color: #ffffff12; background: #ffffff03; }
+
+    .pause { position: absolute; left: 40px; bottom: 14px; padding: 4px 8px; border: 1px solid var(--taste-line); background: #161d27; color: #9fa4abad; font: 400 11px/1 var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .pause:hover { color: var(--taste-ink); border-color: #6a9fcc6b; }
+    .pause:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .cursor { animation: none; }
+      .rail, .out .l, .note span, h2, p, code, .btn { transition: none; }
+    }
+  </style>
+  <div class="vignette"></div>
+  <div class="stage">
+    <figure>
+      <figcaption><span class="cap">Tern – fork a session</span><i class="dot"></i></figcaption>
+      <div class="term">
+        <div class="head">
+          <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div><span class="dim">v2.4.1</span>
+<span class="mut">esc</span> interrupt <span class="mut">·</span> <span class="mut">/</span> commands <span class="mut">·</span> <span class="mut">!</span> shell</div>
+        </div>
+        <div class="l"><span class="warn">[Context]</span></div>
+        <div class="l mut">  RULES.md · 3 skills</div>
+        <div class="user"><span class="typed"></span><span class="cursor"></span></div>
+        <div class="out"></div>
+        <div class="foot"><span>~/work/ledger</span><span></span><span>$0.000  1.4%/200k</span><span>(local) ridge-7 · medium</span></div>
+      </div>
+      <p class="note"><span>Here Tern splits the session at turn two and tries the other database.</span></p>
+    </figure>
+    <div class="copy">
+      <div class="rail">
+        <section class="on">
+          <h2>Sessions that branch</h2>
+          <p>Every turn is a point you can return to. Run <code>/fork</code>, chase the other idea, and keep both. The whole tree sits in one file.</p>
+        </section>
+        <section>
+          <h2>Any model, mid-thought</h2>
+          <p>Bring a key from any provider. Switch with <code>/model</code> without losing the thread, or let an <a href="#">extension</a> choose.</p>
+        </section>
+        <section>
+          <h2>Hand it to someone</h2>
+          <p>Write the session to HTML with <code>/export</code>, or post a <a href="#">link</a> that renders the whole tree.</p>
+          <button class="btn" type="button">Read the guide</button>
+        </section>
+      </div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const scenes = [
+      { cap: 'Tern – fork a session', note: 'Here Tern splits the session at turn two and tries the other database.',
+        ask: 'fork from turn 2 and try sqlite instead',
+        out: ['<span class="ok">●</span> Forked at #2 <span class="mut">→</span> branch <span class="acc">b</span>', '<span class="mut">  2 branches · 14 entries · one file</span>', '', '<span class="mut">  Reading</span> schema.sql', '<span class="mut">  Editing</span> db/open.ts <span class="ok">+18</span> <span class="warn">-6</span>'] },
+      { cap: 'Tern – switch models', note: 'Mid-answer, the model changes and the thread stays put.',
+        ask: '/model',
+        out: ['<span class="mut">  Select a model</span>', '<span class="pick">  cloud-a / swift-3        <span class="dim">fast</span></span>', '<span class="pick sel"><span class="acc">›</span> local / ridge-7          <span class="dim">medium</span></span>', '<span class="pick">  cloud-b / deep-2         <span class="dim">high</span></span>', '<span class="pick">  cloud-c / lark-mini      <span class="dim">off</span></span>'] },
+      { cap: 'Tern – export and share', note: 'The tree becomes one HTML page anyone can open.',
+        ask: '/export',
+        out: ['<span class="ok">✓</span> Wrote session-0412.html <span class="dim">(212 KB)</span>', '<span class="mut">  3 branches · 41 entries</span>', '', '<span class="mut">  Share</span> <span class="lnk">tern.sh/s/7f3a</span>'] },
+    ]
+    const $ = (s) => root.querySelector(s)
+    const typed = $('.typed'), out = $('.out'), cap = $('.cap'), note = $('.note'), noteText = $('.note span'), rail = $('.rail'), btn = $('.pause')
+    const sections = [...root.querySelectorAll('section')]
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let timers = [], paused = false, i = 0
+    const later = (fn, ms) => timers.push(setTimeout(() => { if (!paused) fn(); else timers.push(setTimeout(() => later(fn, 0), 200)) }, ms))
+    const show = (n, instant) => {
+      const s = scenes[n]
+      sections.forEach((el, k) => el.classList.toggle('on', k === n))
+      rail.style.transform = `translateY(${-sections[n].offsetTop + 4}px)`
+      cap.textContent = s.cap
+      note.classList.add('swap')
+      setTimeout(() => { noteText.textContent = s.note; note.classList.remove('swap') }, instant ? 0 : 220)
+      out.innerHTML = s.out.map((h) => `<div class="l">${h}</div>`).join('')
+      if (instant) { typed.textContent = s.ask; out.querySelectorAll('.l').forEach((l) => l.classList.add('on')); return }
+      typed.textContent = ''
+      let t = 500
+      ;[...s.ask].forEach((ch, k) => later(() => { typed.textContent = s.ask.slice(0, k + 1) }, t += 45))
+      out.querySelectorAll('.l').forEach((l) => later(() => l.classList.add('on'), t += 320))
+      later(() => { i = (i + 1) % scenes.length; show(i) }, t + 3200)
+    }
+    if (still) { show(0, true); btn.hidden = true; return }
+    show(0)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => timers.forEach(clearTimeout)
+  })
+</script>
+
+<!-- ═══════════════ Header ═══════════════ -->
+<template id="header" data-name="Header · announcement band and mono nav" data-w="720">
+  <style>
+    :host { display: block; color: var(--taste-ink);
+      background-color: var(--taste-ground);
+      background-image: radial-gradient(circle at center, transparent 2px, var(--taste-ground) 2px 100%), linear-gradient(hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px), linear-gradient(to right, hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px);
+      background-size: 20px 20px; background-position: -10px -10px, 0 0, 0 0; }
+    .band { padding: 5.4px 18px; border-bottom: 1px solid #6a9fcc24; background: #252f3d; text-align: center; font: italic 440 19.44px/1.48 var(--taste-serif); }
+    .band a { color: var(--taste-accent); white-space: nowrap; text-decoration: underline 1.5px #6a9fcc38; text-underline-offset: .14em; transition: color 140ms ease; }
+    .band a:hover, .band a:focus-visible { color: var(--taste-ink); outline: none; }
+    .band a:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2.5px; }
+    .wrap { padding: 14px 18px 22px; }
+    nav { position: relative; display: flex; justify-content: space-between; align-items: center; height: 68px; padding: 0 17px; box-sizing: border-box;
+      background: linear-gradient(180deg, #212730f7, #0d1116e8), linear-gradient(90deg, #4b607c24, #2f5f8a14);
+      border: 1px solid #495059bd; border-top-color: #9fa4ab47; }
+    .logo { display: grid; grid-template-columns: repeat(3, 7px); grid-auto-rows: 7px; }
+    .logo i { background: transparent } .logo i:nth-child(-n+3), .logo i:nth-child(5), .logo i:nth-child(8), .logo i:nth-child(12) { background: #fff }
+    .links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 22.5px; }
+    .links a { position: relative; color: #d5d8dbb8; text-decoration: none; font: 400 13.68px/1 var(--taste-label); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: color 140ms ease; }
+    .links a:hover, .links a:focus-visible, .links a.is-active { color: var(--taste-ink); outline: none; }
+    .links a:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 4px; }
+    .links a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.42em; height: 1px; background: linear-gradient(90deg, #6a9fcc 0 62%, #4b607c 62% 100%); }
+    .moon { width: 20px; height: 20px; color: #9fa4ab; transition: color 140ms ease; background: none; border: 0; padding: 0; cursor: pointer; }
+    .moon:hover, .moon:focus-visible { color: var(--taste-ink); }
+    .moon:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .band a, .links a, .moon { transition: none } }
+  </style>
+  <div class="band">Notes from the workshop: <a href="#">Tern 2.4</a> ships with <a href="#">Branches</a>. Try them on something real.</div>
+  <div class="wrap">
+    <nav>
+      <span class="logo" aria-label="Tern"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="links"><a href="#" class="is-active">Guide</a><a href="#">Releases</a><a href="#">Models</a><a href="#">Extensions</a></div>
+      <button class="moon" type="button" aria-label="Theme">
+        <svg viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" fill="currentColor"><path d="M4 0h1v1h-1zM4 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1z"/></svg>
+      </button>
+    </nav>
+  </div>
+</template>
+
+<!-- ═══════════════ Button ═══════════════ -->
+<template id="button" data-name="Button · bracket button, every state, dark and light" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .block { padding: 24px 28px 26px; }
+    .light { background: #ebe7e4; border-top: 1px solid #dacbc2;
+      --b: #8b847d59; --bg: #252f3d08; --fg: #394352d6; --acc: #4b607c; --hb: #4b607c6b; --hbg: #252f3d10; --hfg: #252f3df5; --ring: #4b607cb8; --cb: #4b607cad; --lab: #5c5752c4; }
+    .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 10px 14px; align-items: center; }
+    .label { font: 400 11px/1 var(--taste-label); letter-spacing: .12em; text-transform: uppercase; color: var(--lab, #9fa4abad); }
+    .wide { margin-top: 18px; display: flex; gap: 14px; }
+    button { --b0: var(--b, #49505980); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9.36px 13.32px; box-sizing: border-box;
+      border: 1px solid var(--b0); border-radius: 0; background: var(--bg, #ffffff04); color: var(--fg, #d5d8dbcc);
+      font: 400 12.96px/normal var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease; }
+    button::before, button::after { color: var(--acc, #6a9fcc); display: inline-block; transition: transform 220ms var(--taste-ease); }
+    button::before { content: "["; margin-right: .7ch } button::after { content: "]"; margin-left: .7ch }
+    button:hover, button.is-hover, button:focus-visible, button.is-focus { --b0: var(--hb, #6a9fcc6b); background: var(--hbg, #ffffff09); color: var(--hfg, #ebe7e4); }
+    button:hover::before, button.is-hover::before, button:focus-visible::before, button.is-focus::before { transform: translateX(-4px) }
+    button:hover::after, button.is-hover::after, button:focus-visible::after, button.is-focus::after { transform: translateX(4px) }
+    button:focus-visible, button.is-focus { outline: 1px solid var(--ring, #6a9fccb8); outline-offset: 3.24px; }
+    button.is-copied { --b0: var(--cb, #6a9fccad); color: var(--hfg, #ebe7e4); }
+    @media (prefers-reduced-motion: reduce) { button::before, button::after { transition: none } button:hover::before, button:hover::after, button.is-hover::before, button.is-hover::after, button:focus-visible::before, button:focus-visible::after, button.is-focus::before, button.is-focus::after { transform: none } }
+  </style>
+  <div class="block">
+    <div class="grid">
+      <span class="label">rest</span><span class="label">hover</span><span class="label">focus</span><span class="label">copied</span>
+      <button type="button">Copy</button><button type="button" class="is-hover">Copy</button><button type="button" class="is-focus">Copy</button><button type="button" class="is-copied">Copied</button>
+    </div>
+    <div class="wide"><button type="button">Open the guide</button><button type="button" class="is-hover">Open the guide</button></div>
+  </div>
+  <div class="block light">
+    <div class="grid">
+      <span class="label">rest</span><span class="label">hover</span><span class="label">focus</span><span class="label">copied</span>
+      <button type="button">Copy</button><button type="button" class="is-hover">Copy</button><button type="button" class="is-focus">Copy</button><button type="button" class="is-copied">Copied</button>
+    </div>
+  </div>
+</template>
+
+<!-- ═══════════════ Install box ═══════════════ -->
+<template id="install" data-name="Install box · tabs, command and copy" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 30px 28px 40px; }
+    .box { background: var(--taste-panel); border: 1px solid #757d8975; border-radius: 4px; box-shadow: 0 4px 40px 0 #00000040; overflow: hidden; }
+    .tabs { position: relative; display: flex; border-bottom: 1px solid var(--taste-line); background: #ffffff04; }
+    .ind { position: absolute; top: 0; bottom: 0; left: 0; background: #6a9fcc13; pointer-events: none; transition: transform 220ms ease, width 220ms ease; }
+    .ind::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--taste-accent); }
+    [role=tab] { position: relative; z-index: 1; border: 0; border-right: 1px solid var(--taste-line); padding: 13px 22.5px; background: transparent; color: var(--taste-muted);
+      font: 700 14.04px/1 var(--taste-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: color 140ms ease; }
+    [role=tab]:hover, [role=tab][aria-selected=true] { color: var(--taste-ink); }
+    [role=tab]:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: -4px; }
+    .row { display: flex; align-items: center; gap: 18px; padding: 27px 27px 27px; }
+    code { flex: 1; min-width: 0; font: 400 16.2px/1.6 var(--taste-mono); color: var(--taste-ink); white-space: pre; overflow: hidden; }
+    code::before { content: "$ "; color: var(--taste-muted); }
+    .copy { display: inline-flex; align-items: center; min-height: 44px; padding: 9.36px 15px; border: 1px solid var(--taste-line); background: #ffffff04; color: #d5d8dbcc;
+      font: 400 12.96px/normal var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: border-color 140ms ease, color 140ms ease, background 140ms ease; }
+    .copy::before, .copy::after { color: var(--taste-accent); display: inline-block; transition: transform 220ms var(--taste-ease); }
+    .copy::before { content: "["; margin-right: .7ch } .copy::after { content: "]"; margin-left: .7ch }
+    .copy:hover, .copy:focus-visible { border-color: #6a9fcc85; background: #ffffff09; color: var(--taste-ink); }
+    .copy:hover::before, .copy:focus-visible::before { transform: translateX(-4px) } .copy:hover::after, .copy:focus-visible::after { transform: translateX(4px) }
+    .copy:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 3px; }
+    .copy.is-copied { border-color: #6a9fccad; color: var(--taste-ink); }
+    @media (prefers-reduced-motion: reduce) { .ind, .copy::before, .copy::after { transition: none } }
+  </style>
+  <div class="box">
+    <div class="tabs" role="tablist">
+      <span class="ind"></span>
+      <button role="tab" type="button" aria-selected="true" data-cmd="curl -fsSL https://tern.sh/get | sh">curl</button>
+      <button role="tab" type="button" aria-selected="false" data-cmd="brew install tern-cli/tap/tern">brew</button>
+      <button role="tab" type="button" aria-selected="false" data-cmd="npm install -g @tern-cli/tern">npm</button>
+      <button role="tab" type="button" aria-selected="false" data-cmd="bun add -g @tern-cli/tern">bun</button>
+    </div>
+    <div class="row"><code>curl -fsSL https://tern.sh/get | sh</code><button class="copy" type="button">Copy</button></div>
+  </div>
+</template>
+<script>
+  taste.setup('install', (root) => {
+    const tabs = [...root.querySelectorAll('[role=tab]')], ind = root.querySelector('.ind'), code = root.querySelector('code'), copy = root.querySelector('.copy')
+    const place = (t) => { ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft}px)` }
+    const pick = (t) => { tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t))); code.textContent = t.dataset.cmd; place(t) }
+    tabs.forEach((t) => t.addEventListener('click', () => pick(t)))
+    requestAnimationFrame(() => place(tabs[0]))
+    let id
+    copy.addEventListener('click', () => { copy.textContent = 'Copied'; copy.classList.add('is-copied'); clearTimeout(id); id = setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('is-copied') }, 1600) })
+    return () => clearTimeout(id)
+  })
+</script>
+
+<!-- ═══════════════ Prose ═══════════════ -->
+<template id="prose" data-name="Prose · lead-ins, inline code and underlined links" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 28px 32px 14px; }
+    p { margin: 0 0 18px; font: 450 21.96px/1.55 var(--taste-serif); color: var(--taste-copy); }
+    strong { color: var(--taste-ink); font-weight: 600; }
+    code { display: inline-block; padding: 0 .4em; border: 1px solid #6a9fcc13; background: #6a9fcc0e; color: var(--taste-ink); font: 400 .78em/1.5 var(--taste-mono); }
+    a { color: #d5d8dbcc; text-decoration-line: underline; text-decoration-thickness: 1.5px; text-decoration-color: #6a9fcc38; text-underline-offset: .14em; transition: color 140ms ease, text-decoration-color 140ms ease; }
+    a:hover, a.is-hover, a:focus-visible { color: var(--taste-ink); text-decoration-color: var(--taste-accent); outline: none; }
+    a:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; }
+    ::selection { background: #6a9fcc3d; }
+    @media (prefers-reduced-motion: reduce) { a { transition: none } }
+  </style>
+  <p><strong>RULES.md:</strong> Read once at startup from <code>~/.tern/</code>, every parent folder, and the one you're standing in.</p>
+  <p><strong>Hooks:</strong> Run your own code before any tool call. The <a href="#">hook reference</a> lists all twelve, and <a href="#" class="is-hover">recipes</a> shows them working.</p>
+  <p><strong>Compaction:</strong> When the window fills, older turns fold into a summary. Swap the summarizer with an <a href="#">extension</a>.</p>
+</template>
+
+<!-- ═══════════════ Feature cards ═══════════════ -->
+<template id="features" data-name="Feature card · pixel icon, italic refusal, centred note" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 36px 18px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 0 18px; }
+    svg { width: 48px; height: 48px; margin-bottom: 4.5px; color: var(--taste-thread); }
+    h3 { margin: 0; font: italic 400 27px/1 var(--taste-serif); letter-spacing: -.015em; color: var(--taste-ink); }
+    del { opacity: .5; }
+    p { margin: 0; font: 450 18px/1.55 var(--taste-serif); color: var(--taste-copy); }
+    a { color: #d5d8dbcc; text-decoration: underline 1.5px #6a9fcc38; text-underline-offset: .14em; transition: color 140ms ease, text-decoration-color 140ms ease; }
+    a:hover, a:focus-visible { color: var(--taste-ink); text-decoration-color: var(--taste-accent); outline: none; }
+    a:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { a { transition: none } }
+  </style>
+  <div class="grid">
+    <div class="card"><svg data-icon="sliders" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"></svg><h3>No setup wizard</h3><p>Edit one JSON file, or ask Tern to write it for you.</p></div>
+    <div class="card"><svg data-icon="chip" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"></svg><h3>No <del>hidden</del> memory</h3><p>Context is what you can see. Pin it, drop it, or write an <a href="#">extension</a>.</p></div>
+    <div class="card"><svg data-icon="key" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"></svg><h3>No account</h3><p>Bring a key, or none at all with a local model.</p></div>
+  </div>
+</template>
+<script>
+  taste.setup('features', (root) => {
+    const icons = {
+      sliders: ['............', '..##........', '############', '..##........', '............', '........##..', '############', '........##..', '............', '.....##.....', '############', '.....##.....'],
+      chip: ['..#.#..#.#..', '.##########.', '##........##', '.#.######.#.', '##.#....#.##', '.#.#.##.#.#.', '##.#.##.#.##', '.#.#....#.#.', '##.######.##', '.#........#.', '.##########.', '..#.#..#.#..'],
+      key: ['............', '............', '.####.......', '#....#......', '#.##.#######', '#.##.#######', '#....#..#.#.', '.####...#.#.', '............', '............', '............', '............'],
+    }
+    root.querySelectorAll('svg[data-icon]').forEach((svg) => {
+      let d = ''
+      icons[svg.dataset.icon].forEach((row, y) => [...row].forEach((c, x) => { if (c === '#') d += `M${x} ${y}h1v1h-1z` }))
+      svg.innerHTML = `<path d="${d}"/>`
+    })
+  })
+</script>
+
+<!-- ═══════════════ Surfaces ═══════════════ -->
+<template id="surfaces" data-name="Surfaces · graph paper, square panels, one rounded box" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 26px 28px 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .t { position: relative; height: 128px; box-sizing: border-box; }
+    .t span { position: absolute; left: 10px; bottom: 9px; font: 400 10.5px/1 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #9fa4abad; }
+    .paper { outline: 1px solid var(--taste-line); background-color: var(--taste-ground);
+      background-image:
+        linear-gradient(hsl(218 60% 80% / .0094) 0 1px, transparent 1px 4px), linear-gradient(to right, hsl(218 60% 80% / .0094) 0 1px, transparent 1px 4px),
+        linear-gradient(hsl(218 60% 80% / .026) 0 1px, transparent 1px 20px), linear-gradient(to right, hsl(218 60% 80% / .026) 0 1px, transparent 1px 20px),
+        radial-gradient(circle at center, transparent 2px, var(--taste-ground) 2px 100%),
+        linear-gradient(hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px), linear-gradient(to right, hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px);
+      background-size: 4px 4px, 4px 4px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      background-position: 0 0, 0 0, 0 0, 0 0, -10px -10px, 0 0, 0 0; }
+    .panel { border: 1px solid var(--taste-line); background: var(--taste-panel); }
+    .cap { border: 1px solid var(--taste-line); background: var(--taste-panel); }
+    .cap::before { content: ""; display: block; height: 34px; box-sizing: border-box; border-bottom: 1px solid var(--taste-line); border-left: 2px solid var(--taste-accent); background: #252f3dd1; }
+    .install { border: 1px solid #757d8975; border-radius: 4px; background: var(--taste-panel); box-shadow: 0 4px 40px 0 #00000040; }
+    .nav { border: 1px solid #495059bd; border-top-color: #9fa4ab47; background: linear-gradient(180deg, #212730f7, #0d1116e8), linear-gradient(90deg, #4b607c24, #2f5f8a14); }
+    .term { border: 1px solid var(--taste-line); background: #142433; }
+    .term::before { content: ""; position: absolute; left: 10px; right: 10px; bottom: 30px; height: 26px; background: #203742; }
+  </style>
+  <div class="grid">
+    <div class="t paper"><span>ground</span></div>
+    <div class="t panel"><span>panel · r0</span></div>
+    <div class="t cap"><span>figure</span></div>
+    <div class="t install"><span>install · r4</span></div>
+    <div class="t nav"><span>nav</span></div>
+    <div class="t term"><span style="color:#7b858b">terminal</span></div>
+  </div>
+</template>
+
+<!-- ═══════════════ Motion ═══════════════ -->
+<template id="motion" data-name="Motion · intro: hero lifts, install rises 6px" data-w="600" data-h="400">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; color: var(--taste-ink); background-color: var(--taste-ground);
+      background-image: radial-gradient(circle at center, transparent 2px, var(--taste-ground) 2px 100%), linear-gradient(hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px), linear-gradient(to right, hsl(218 60% 80% / .075) 0 1px, transparent 1px 20px);
+      background-size: 20px 20px; background-position: -10px -10px, 0 0, 0 0; }
+    .stage { height: 100%; overflow: hidden; }
+    .hero { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 44px; transition: transform 770ms cubic-bezier(0.645, 0.045, 0.355, 1), opacity 400ms ease; }
+    .mark { width: 40px; height: 40px; display: grid; grid-template-columns: repeat(4, 10px); grid-auto-rows: 10px; transition: opacity 224ms var(--taste-ease); }
+    .mark i:nth-child(-n+4) { background: #f09082 } .mark i:nth-child(6), .mark i:nth-child(10), .mark i:nth-child(14) { background: #4d9abf } .mark i:nth-child(11) { background: #f1be58 }
+    h2 { margin: 0; text-align: center; font: italic 400 38px/1.02 var(--taste-serif); letter-spacing: -.015em; transition: opacity 400ms ease; }
+    h2 em { color: var(--taste-accent); }
+    .box { width: 440px; margin: 26px auto 0; border: 1px solid #757d8975; border-radius: 4px; background: var(--taste-panel); box-shadow: 0 4px 40px #00000040; padding: 18px 20px; font: 400 14px/1.6 var(--taste-mono); }
+    .box span { color: var(--taste-muted); }
+    .s0 .hero { transform: translateY(70px); } .s0 .mark, .s0 h2 { opacity: 0; }
+    .s1 .hero { transform: translateY(70px); }
+    .box { opacity: 0; transform: translateY(6px); }
+    .s3 .box { animation: rise 1540ms var(--taste-ease) both; }
+    .s4 .hero, .s4 .box { opacity: 0; transition: opacity 400ms ease; }
+    .s4 .box { opacity: 0; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .pause { position: absolute; right: 14px; bottom: 12px; padding: 4px 8px; border: 1px solid var(--taste-line); background: var(--taste-ground); color: #9fa4abad; font: 400 11px/1 var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .pause:hover { color: var(--taste-ink); }
+    .pause:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .hero, .mark, h2, .box { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; } }
+  </style>
+  <div class="stage s0">
+    <div class="hero">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Plenty of tools decide for you.<br>This one <em>asks</em>.</h2>
+    </div>
+    <div class="box"><span>$ </span>curl -fsSL https://tern.sh/get | sh</div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const stage = root.querySelector('.stage'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stage.className = 'stage s3'; btn.hidden = true; return }
+    const steps = [['s0', 700], ['s1', 1100], ['s2', 700], ['s3', 3600], ['s4', 600]]
+    let k = 0, paused = false, id
+    const run = () => { if (!paused) { stage.className = 'stage ' + steps[k][0]; k = (k + 1) % steps.length } id = setTimeout(run, paused ? 200 : steps[(k + steps.length - 1) % steps.length][1]) }
+    run()
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearTimeout(id)
+  })
+</script>
+
+<!-- ═══════════════ Application ═══════════════ -->
+<template id="application" data-name="Application · session settings, thinking level" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 32px 30px 36px; color: var(--taste-ink); }
+    .panel { border: 1px solid var(--taste-line); background: var(--taste-panel); }
+    .cap { display: flex; align-items: center; gap: 7px; padding: 11px 13px; border-bottom: 1px solid var(--taste-line); border-left: 2px solid var(--taste-accent); background: #252f3dd1;
+      font: 400 12.24px/1 var(--taste-label); letter-spacing: .14em; text-transform: uppercase; color: #d5d8dbcc; }
+    .dot { width: .46em; height: .46em; border-radius: 999px; background: var(--taste-accent); animation: blink 1.25s steps(1, end) infinite; }
+    @keyframes blink { 0%, 58% { opacity: 1 } 59%, 100% { opacity: .28 } }
+    .body { padding: 26px 26px 24px; }
+    h2 { margin: 0 0 12px; font: italic 400 36px/0.96 var(--taste-serif); letter-spacing: -.04em; }
+    p { margin: 0 0 22px; font: 450 18px/1.55 var(--taste-serif); color: var(--taste-copy); }
+    code { display: inline-block; padding: 0 .4em; border: 1px solid #6a9fcc13; background: #6a9fcc0e; color: var(--taste-ink); font: 400 .78em/1.5 var(--taste-mono); }
+    fieldset { margin: 0 0 22px; padding: 0; border: 1px solid var(--taste-line); }
+    legend, .lab { padding: 0; margin-bottom: 9px; font: 400 11px/1 var(--taste-label); letter-spacing: .12em; text-transform: uppercase; color: var(--taste-muted); }
+    legend { float: left; width: 100%; box-sizing: border-box; margin: 0; padding: 10px 12px 9px; border-bottom: 1px solid var(--taste-line); background: #ffffff04; }
+    label.opt { clear: both; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-left: 2px solid transparent; border-bottom: 1px solid var(--taste-line); cursor: pointer;
+      font: 400 14px/1.4 var(--taste-mono); color: #d5d8dbcc; transition: background 140ms ease, color 140ms ease; }
+    label.opt:last-child { border-bottom: 0; }
+    label.opt:hover { background: #ffffff09; color: var(--taste-ink); }
+    label.opt:has(input:checked) { background: #6a9fcc13; border-left-color: var(--taste-accent); color: var(--taste-ink); }
+    label.opt:has(input:focus-visible) { outline: 1px solid #6a9fccb8; outline-offset: -3px; }
+    input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+    .opt small { color: #7b858b; font-size: 12px; margin-left: 10px; }
+    .bars { display: flex; gap: 2px; }
+    .bars i { width: 6px; height: 12px; background: #ffffff0d; }
+    .field { display: block; margin-bottom: 26px; }
+    .field input { display: block; width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px; border: 1px solid var(--taste-line); border-radius: 0; background: #ffffff04; color: var(--taste-ink); font: 400 15px/1 var(--taste-mono); transition: border-color 140ms ease; }
+    .field input:hover { border-color: #757d89; }
+    .field input:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 2px; border-color: #6a9fcc6b; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 9.36px 13.32px; border: 1px solid var(--taste-line); background: #ffffff04; color: #d5d8dbcc;
+      font: 400 12.96px/normal var(--taste-label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: border-color 140ms ease, color 140ms ease, background 140ms ease; }
+    .btn::before, .btn::after { color: var(--taste-accent); display: inline-block; transition: transform 220ms var(--taste-ease); }
+    .btn::before { content: "["; margin-right: .7ch } .btn::after { content: "]"; margin-left: .7ch }
+    .btn:hover, .btn:focus-visible { border-color: #6a9fcc6b; background: #ffffff09; color: var(--taste-ink); }
+    .btn:hover::before, .btn:focus-visible::before { transform: translateX(-4px) } .btn:hover::after, .btn:focus-visible::after { transform: translateX(4px) }
+    .btn:focus-visible { outline: 1px solid #6a9fccb8; outline-offset: 3px; }
+    .btn.save { border-color: #6a9fcc6b; color: var(--taste-ink); }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none } .btn::before, .btn::after { transition: none } }
+  </style>
+  <div class="panel">
+    <div class="cap">Settings · this session <i class="dot"></i></div>
+    <div class="body">
+      <h2>How hard should it think?</h2>
+      <p>Higher levels spend more tokens before answering. Change it mid-session with <code>/think</code>.</p>
+      <fieldset>
+        <legend>Thinking level</legend>
+        <label class="opt"><span><input type="radio" name="lvl">off<small>answers at once</small></span><span class="bars"><i style="background:#697278"></i><i></i><i></i><i></i></span></label>
+        <label class="opt"><span><input type="radio" name="lvl">low<small>a short plan</small></span><span class="bars"><i style="background:#5185a0"></i><i style="background:#5185a0"></i><i></i><i></i></span></label>
+        <label class="opt"><span><input type="radio" name="lvl" checked>medium<small>the default</small></span><span class="bars"><i style="background:#5e82ca"></i><i style="background:#5e82ca"></i><i style="background:#5e82ca"></i><i></i></span></label>
+        <label class="opt"><span><input type="radio" name="lvl">high<small>slow, thorough</small></span><span class="bars"><i style="background:#9371e3"></i><i style="background:#9371e3"></i><i style="background:#9371e3"></i><i style="background:#9371e3"></i></span></label>
+      </fieldset>
+      <label class="field"><span class="lab">Compact after</span><input type="text" value="160000 tokens" aria-label="Compact after"></label>
+      <div class="actions"><button class="btn" type="button">Cancel</button><button class="btn save" type="button">Save</button></div>
+    </div>
+  </div>
+</template>
+</body>
+</html>
